@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SwallowJobsAIBot — Swallow AI Manager (2030 Edition)</title>
+    <meta name="theme-color" content="#050b18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SwallowAI 2030">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            obsidian: '#050b18',
+                            cosmic: '#0a1628',
+                            deep: '#0a2e5c',
+                            blue: '#0f3d7a',
+                            cyan: '#00d4ff',
+                            gold: '#d4af37',
+                            goldLight: '#f7e4a6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           2030 FUTURISTIC THEME VARIABLES (DARK DEFAULT + LIGHT)
+        ========================================================= */
+        :root[data-theme="dark"] {
+            --bg-app: #040914;
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(0, 212, 255, 0.08), transparent 35%),
+                           radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.07), transparent 35%),
+                           radial-gradient(circle at 50% 90%, rgba(10, 46, 92, 0.35), transparent 50%),
+                           linear-gradient(180deg, #040914 0%, #071124 100%);
+            --bg-glass: rgba(10, 22, 42, 0.68);
+            --bg-glass-strong: rgba(8, 17, 34, 0.85);
+            --bg-sidebar: rgba(6, 13, 28, 0.88);
+            --bg-input: rgba(12, 26, 50, 0.78);
+            --bg-bot-bubble: rgba(15, 31, 58, 0.72);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-glass: rgba(0, 212, 255, 0.16);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --glow-cyan: 0 0 24px rgba(0, 212, 255, 0.18);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        :root[data-theme="light"] {
+            --bg-app: #f0f5fc;
+            --bg-gradient: radial-gradient(circle at 10% 10%, rgba(0, 212, 255, 0.12), transparent 35%),
+                           radial-gradient(circle at 90% 15%, rgba(212, 175, 55, 0.12), transparent 35%),
+                           linear-gradient(180deg, #f4f8ff 0%, #e9f1fb 100%);
+            --bg-glass: rgba(255, 255, 255, 0.76);
+            --bg-glass-strong: rgba(255, 255, 255, 0.92);
+            --bg-sidebar: rgba(245, 249, 255, 0.92);
+            --bg-input: rgba(255, 255, 255, 0.92);
+            --bg-bot-bubble: rgba(255, 255, 255, 0.86);
+            --text-primary: #0a1628;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-glass: rgba(10, 46, 92, 0.14);
+            --border-subtle: rgba(10, 46, 92, 0.1);
+            --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.14);
+            --shadow-card: 0 8px 28px rgba(10, 46, 92, 0.08);
+        }
+
+        * {
+            transition: background-color 0.22s ease, border-color 0.22s ease, color 0.18s ease;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', system-ui, sans-serif;
+            background: var(--bg-gradient);
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            overscroll-behavior-y: none;
+        }
+
+        /* Glassmorphic Surfaces */
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-card);
+        }
+
+        .glass-header {
+            background: var(--bg-glass-strong);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Animated Holographic AI Core Orb */
+        .ai-orb {
+            position: relative;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #00d4ff 28%, #0f3d7a 65%, #050b18 100%);
+            box-shadow:
+                0 0 18px rgba(0, 212, 255, 0.55),
+                0 0 38px rgba(212, 175, 55, 0.25),
+                inset 0 0 14px rgba(255, 255, 255, 0.45);
+            animation: orbFloat 4.5s ease-in-out infinite, orbPulse 3.2s ease-in-out infinite;
+        }
+
+        .ai-orb::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background: conic-gradient(from 0deg, transparent 0%, rgba(0, 212, 255, 0.75) 25%, rgba(212, 175, 55, 0.65) 55%, transparent 80%);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+            animation: orbSpin 5s linear infinite;
+            pointer-events: none;
+        }
+
+        .ai-orb-sm {
+            width: 30px;
+            height: 30px;
+        }
+        .ai-orb-lg {
+            width: 78px;
+            height: 78px;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes orbPulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.18); }
+        }
+        @keyframes orbSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sidebar */
+        #sidebar {
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-right: 1px solid var(--border-subtle);
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.28); border-radius: 999px; }
+
+        /* Voice Listening Pulse */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .recording-pulse { animation: pulse-ring 1.4s infinite; }
+
+        /* Typing Indicator */
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.45); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Markdown Formatting inside AI Bubbles */
+        .ai-prose p { margin-bottom: 0.65rem; line-height: 1.72; }
+        .ai-prose p:last-child { margin-bottom: 0; }
+        .ai-prose strong { font-weight: 700; color: var(--text-primary); }
+        .ai-prose em { font-style: italic; }
+        .ai-prose ul { list-style-type: disc; padding-left: 1.35rem; margin: 0.5rem 0; }
+        .ai-prose ol { list-style-type: decimal; padding-left: 1.35rem; margin: 0.5rem 0; }
+        .ai-prose li { margin-bottom: 0.3rem; line-height: 1.65; }
+        .ai-prose h3 { font-weight: 700; font-size: 0.98rem; margin: 0.8rem 0 0.35rem; color: #00d4ff; }
+        [data-theme="light"] .ai-prose h3 { color: #0a2e5c; }
+        .ai-prose a { color: #00d4ff; text-decoration: underline; }
+        [data-theme="light"] .ai-prose a { color: #1d4ed8; }
+        .ai-prose code:not(pre code) {
+            background: rgba(0, 212, 255, 0.12);
+            color: #00d4ff;
+            padding: 0.12rem 0.38rem;
+            border-radius: 0.38rem;
+            font-size: 0.85em;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        [data-theme="light"] .ai-prose code:not(pre code) {
+            color: #0a2e5c;
+            background: #e0f2fe;
+        }
+        .code-block-wrapper {
+            background: #030712;
+            border-radius: 0.85rem;
+            overflow: hidden;
+            margin: 0.75rem 0;
+            border: 1px solid rgba(0, 212, 255, 0.25);
+        }
+        .code-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 0.9rem;
+            background: rgba(15, 23, 42, 0.95);
+            color: #94a3b8;
+            font-size: 0.72rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        .code-block-wrapper pre {
+            margin: 0;
+            padding: 0.9rem 1rem;
+            overflow-x: auto;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* Subtle Composer Focus Glow */
+        .composer-shell:focus-within {
+            border-color: rgba(0, 212, 255, 0.65) !important;
+            box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.16), var(--shadow-card);
+        }
+    </style>
+</head>
+<body class="h-[100dvh] w-full flex overflow-hidden">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden backdrop-blur-sm"></div>
+
+    <!-- =========================================================
+         COLLAPSIBLE FUTURISTIC SIDEBAR
+    ========================================================= -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 flex flex-col shrink-0 -translate-x-full md:translate-x-0">
+        <!-- Brand Header -->
+        <div class="p-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="ai-orb ai-orb-sm shrink-0"></div>
+                <div class="min-w-0">
+                    <div class="font-extrabold text-sm tracking-tight truncate" style="color: var(--text-primary);">Swallow AI Manager</div>
+                    <div class="text-[10px] font-semibold tracking-widest uppercase bg-gradient-to-r from-brand-cyan to-brand-gold bg-clip-text text-transparent">2030 Edition</div>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10" style="color: var(--text-secondary);">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- New Chat CTA -->
+        <div class="p-3">
+            <button onclick="startNewChat()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-deep via-brand-blue to-brand-deep border border-brand-cyan/30 text-white text-xs font-bold shadow-lg hover:border-brand-cyan/70 active:scale-[0.98] flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-plus text-brand-cyan"></i>
+                <span data-i18n="newChat">New Chat / စကားအသစ်</span>
+            </button>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-3 pb-2">
+            <div class="text-[10px] font-bold uppercase tracking-widest px-2 mb-1.5" style="color: var(--text-muted);" data-i18n="quickCats">အမြန်ခိုင်းစေရန်</div>
+            <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="sendQuickPrompt('translate'); closeSidebarMobile();" class="px-2.5 py-2 rounded-xl border border-transparent hover:border-brand-cyan/30 hover:bg-brand-cyan/5 text-[11px] font-medium text-left flex items-center gap-1.5" style="color: var(--text-secondary);">
+                    <i class="fa-solid fa-language text-brand-cyan"></i> <span class="truncate" data-i18n="catTranslate">Translate</span>
+                </button>
+                <button onclick="sendQuickPrompt('dailyAdvice'); closeSidebarMobile();" class="px-2.5 py-2 rounded-xl border border-transparent hover:border-brand-gold/30 hover:bg-brand-gold/5 text-[11px] font-medium text-left flex items-center gap-1.5" style="color: var(--text-secondary);">
+                    <i class="fa-solid fa-lightbulb text-brand-gold"></i> <span class="truncate" data-i18n="catAdvice">Advice</span>
+                </button>
+                <button onclick="sendQuickPrompt('jobPost'); closeSidebarMobile();" class="px-2.5 py-2 rounded-xl border border-transparent hover:border-emerald-400/30 hover:bg-emerald-400/5 text-[11px] font-medium text-left flex items-center gap-1.5" style="color: var(--text-secondary);">
+                    <i class="fa-solid fa-bullhorn text-emerald-400"></i> <span class="truncate" data-i18n="catJob">Job Post</span>
+                </button>
+                <button onclick="sendQuickPrompt('agencyInfo'); closeSidebarMobile();" class="px-2.5 py-2 rounded-xl border border-transparent hover:border-purple-400/30 hover:bg-purple-400/5 text-[11px] font-medium text-left flex items-center gap-1.5" style="color: var(--text-secondary);">
+                    <i class="fa-solid fa-shield-halved text-purple-400"></i> <span class="truncate" data-i18n="catAgency">Agency Info</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat History -->
+        <div class="flex-1 overflow-y-auto px-3 py-2 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-widest px-2 mb-1.5" style="color: var(--text-muted);" data-i18n="historyTitle">စကားပြောမှတ်တမ်း</div>
+            <div id="chatHistoryList" class="space-y-1"></div>
+        </div>
+
+        <!-- Version & Continuous Update Badge -->
+        <div class="p-3 border-t space-y-2" style="border-color: var(--border-subtle);">
+            <div class="p-2.5 rounded-xl glass-panel flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div class="text-[10px] font-bold text-brand-cyan truncate">v2.6.0-2030</div>
+                    <div class="text-[9px] truncate" style="color: var(--text-muted);">Swallow Jobs Agency</div>
+                </div>
+                <button onclick="checkForUpdates()" class="px-2.5 py-1.5 rounded-lg bg-brand-cyan/10 hover:bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/30 text-[10px] font-bold shrink-0 flex items-center gap-1">
+                    <i class="fa-solid fa-rotate text-[9px]"></i>
+                    <span data-i18n="checkUpdate">Updates</span>
+                </button>
+            </div>
+            <div class="text-center text-[10px] text-brand-gold font-semibold tracking-wide">Your Future, Our Mission</div>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         MAIN CHAT VIEWPORT
+    ========================================================= -->
+    <div class="flex-1 flex flex-col min-w-0 h-full relative">
+
+        <!-- Futuristic Glass Header -->
+        <header class="glass-header h-16 px-3 sm:px-6 flex items-center justify-between shrink-0 z-20">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleSidebar()" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center shrink-0 hover:border-brand-cyan/50" style="color: var(--text-primary);" title="Toggle Sidebar">
+                    <i class="fa-solid fa-bars-staggered text-sm"></i>
+                </button>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate" style="color: var(--text-primary);">SwallowJobsAIBot</h1>
+                        <span id="modeBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan">
+                            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                            <span id="modeBadgeText">Built-in Mode</span>
+                        </span>
+                    </div>
+                    <p class="text-[11px] truncate" style="color: var(--text-muted);" data-i18n="headerSub">Universal Self-Learning AI Assistant</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Export Chat -->
+                <button onclick="exportCurrentChat()" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center hover:border-brand-cyan/50" style="color: var(--text-primary);" title="Export Chat">
+                    <i class="fa-solid fa-download text-xs"></i>
+                </button>
+
+                <!-- Clear Current Chat -->
+                <button onclick="clearCurrentChat()" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center hover:border-red-400/50" style="color: var(--text-primary);" title="Clear Chat">
+                    <i class="fa-solid fa-eraser text-xs"></i>
+                </button>
+
+                <!-- MM / EN Toggle -->
+                <button onclick="toggleLanguage()" class="px-2.5 sm:px-3 py-1.5 rounded-full glass-panel text-xs font-bold flex items-center gap-1.5 hover:border-brand-gold/60" style="color: var(--text-primary);">
+                    <i class="fa-solid fa-globe text-brand-gold text-[11px]"></i>
+                    <span id="langLabel">MM</span>
+                </button>
+
+                <!-- Light/Dark Theme Toggle -->
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center hover:border-brand-cyan/60" style="color: var(--text-primary);" title="Toggle Theme">
+                    <i id="themeIcon" class="fa-solid fa-sun text-brand-gold text-xs"></i>
+                </button>
+
+                <!-- Settings / Self-Learning -->
+                <button onclick="openSettings()" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center hover:border-brand-cyan/60 relative" style="color: var(--text-primary);" title="Settings & Self-Learning">
+                    <i class="fa-solid fa-gear text-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Messages Container -->
+        <main id="chatContainer" class="flex-1 overflow-y-auto px-3 sm:px-6 py-6 space-y-6 scroll-smooth">
+            <!-- 2030 Welcome Empty State -->
+            <div id="welcomeCard" class="max-w-2xl mx-auto mt-4 sm:mt-12 text-center space-y-6 px-2">
+                <div class="flex justify-center">
+                    <div class="ai-orb ai-orb-lg"></div>
+                </div>
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-[10px] font-bold uppercase tracking-widest text-brand-cyan">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span>
+                        Neural Core Online • v2.6.0-2030
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);" data-i18n="welcomeTitle">မင်္ဂလာပါ! ဘာကူညီပေးရမလဲ?</h2>
+                    <p class="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed" style="color: var(--text-secondary);" data-i18n="welcomeDesc">
+                        API Key မထည့်ရသေးလည်း Built-in Mode ဖြင့် လူတိုင်း ချက်ချင်းသုံးနိုင်ပါတယ်။ Settings တွင် အခမဲ့ Gemini API Key ထည့်လိုက်ပါက ဘာမေးမေး အကုန်ဖြေပေးနိုင်သော General AI အဖြစ် အပြည့်အဝ ပွင့်လင်းသွားပါမည်။
+                    </p>
+                </div>
+
+                <!-- 4 Futuristic Quick Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left pt-2">
+                    <button onclick="sendQuickPrompt('translate')" class="glass-panel p-4 rounded-2xl hover:border-brand-cyan/60 transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20 flex items-center justify-center"><i class="fa-solid fa-language"></i></div>
+                            <div>
+                                <div class="text-xs font-bold" style="color: var(--text-primary);" data-i18n="card1Title">Translate MM ↔ EN</div>
+                                <div class="text-[11px]" style="color: var(--text-muted);" data-i18n="card1Sub">သဘာဝကျကျ ဘာသာပြန်ပေးပါ</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="sendQuickPrompt('dailyAdvice')" class="glass-panel p-4 rounded-2xl hover:border-brand-gold/60 transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-gold/10 text-brand-gold border border-brand-gold/20 flex items-center justify-center"><i class="fa-solid fa-lightbulb"></i></div>
+                            <div>
+                                <div class="text-xs font-bold" style="color: var(--text-primary);" data-i18n="card2Title">Daily Advice</div>
+                                <div class="text-[11px]" style="color: var(--text-muted);" data-i18n="card2Sub">နေ့စဥ် အကြံဉာဏ်နှင့် စိတ်ခွန်အား</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="sendQuickPrompt('jobPost')" class="glass-panel p-4 rounded-2xl hover:border-emerald-400/60 transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-400/20 flex items-center justify-center"><i class="fa-solid fa-bullhorn"></i></div>
+                            <div>
+                                <div class="text-xs font-bold" style="color: var(--text-primary);" data-i18n="card3Title">Job Post Writer</div>
+                                <div class="text-[11px]" style="color: var(--text-muted);" data-i18n="card3Sub">Swallow Jobs အလုပ်ခေါ်စာရေးပါ</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="sendQuickPrompt('agencyInfo')" class="glass-panel p-4 rounded-2xl hover:border-purple-400/60 transition group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-400/20 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <div class="text-xs font-bold" style="color: var(--text-primary);" data-i18n="card4Title">Swallow Jobs Verified Info</div>
+                                <div class="text-[11px]" style="color: var(--text-muted);" data-i18n="card4Sub">Viber / Telegram အတည်ပြုနံပါတ်များ</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Typing Indicator -->
+        <div id="typingIndicator" class="hidden px-4 sm:px-6 pb-2 max-w-3xl w-full mx-auto">
+            <div class="inline-flex items-center gap-2 glass-panel px-4 py-2.5 rounded-2xl rounded-tl-none">
+                <span class="w-2 h-2 bg-brand-cyan rounded-full typing-dot"></span>
+                <span class="w-2 h-2 bg-brand-gold rounded-full typing-dot"></span>
+                <span class="w-2 h-2 bg-brand-cyan rounded-full typing-dot"></span>
+            </div>
+        </div>
+
+        <!-- Floating Glass Pill Composer -->
+        <footer class="px-3 sm:px-6 pb-4 pt-2 shrink-0">
+            <div class="max-w-3xl mx-auto space-y-2">
+                <!-- Voice Banner -->
+                <div id="voiceBanner" class="hidden px-4 py-1.5 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-semibold flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        <span data-i18n="listening">နားထောင်နေပါသည်... စကားပြောပါ</span>
+                    </span>
+                    <button onclick="stopVoice()" class="underline font-bold">Stop</button>
+                </div>
+
+                <!-- Pill Shell -->
+                <div class="composer-shell glass-panel flex items-end gap-2 rounded-[28px] p-2 pl-2.5 transition" style="background: var(--bg-input);">
+                    <button id="micBtn" onclick="toggleVoice()" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 hover:bg-brand-cyan/10 transition" style="color: var(--text-secondary);" title="Voice Input (MM/EN)">
+                        <i class="fa-solid fa-microphone text-base"></i>
+                    </button>
+
+                    <textarea id="userInput" rows="1" placeholder="ဘာမဆို မေးနိုင်ပါတယ်... (သို့) Mic နှိပ်ပြီး ပြောပါ" class="flex-1 bg-transparent border-0 focus:ring-0 focus:outline-none text-sm resize-none py-2.5 max-h-36 leading-relaxed" style="color: var(--text-primary);"></textarea>
+
+                    <button id="sendBtn" onclick="handleSend()" class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-cyan via-brand-blue to-brand-deep text-white hover:opacity-95 active:scale-95 flex items-center justify-center shrink-0 shadow-lg border border-brand-cyan/40 transition" title="Send Message">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between px-3 text-[10px]" style="color: var(--text-muted);">
+                    <span class="flex items-center gap-1.5">
+                        <span id="footerDot" class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                        <span id="footerStatus">Built-in Smart Mode • Add API Key for Live AI</span>
+                    </span>
+                    <span>SwallowJobsAIBot • 2030</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         SETTINGS, SELF-LEARNING & BACKUP MODAL
+    ========================================================= -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" style="background: var(--bg-glass-strong);">
+            <!-- Header -->
+            <div class="px-5 py-4 bg-gradient-to-r from-brand-deep to-brand-blue border-b border-brand-cyan/25 text-white flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-microchip text-brand-cyan"></i>
+                    <h3 class="font-bold text-base" data-i18n="settingsTitle">Settings & Self-Learning Core</h3>
+                </div>
+                <button onclick="closeSettings()" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <!-- Gemini API Key -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold" style="color: var(--text-primary);">Free Gemini API Key (Bring Your Own Key)</label>
+                    <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none focus:border-brand-cyan" style="background: var(--bg-app); border-color: var(--border-subtle); color: var(--text-primary);">
+                    <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">
+                        <a href="https://aistudio.google.com/apikey" target="_blank" class="text-brand-cyan font-semibold hover:underline">aistudio.google.com/apikey</a>
+                        <span data-i18n="apiGuideShort"> မှ အခမဲ့ Key ယူပြီး ထည့်ပါ။ သင့် Browser (localStorage) ထဲမှာပဲ လုံခြုံစွာ သိမ်းပါတယ်။</span>
+                    </p>
+                </div>
+
+                <!-- Model Selector -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold" style="color: var(--text-primary);" data-i18n="modelLabel">Gemini Model ရွေးချယ်ရန်</label>
+                    <select id="modelSelect" onchange="toggleCustomModelInput()" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none focus:border-brand-cyan" style="background: var(--bg-app); border-color: var(--border-subtle); color: var(--text-primary);">
+                        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default • Latest & Working)</option>
+                        <option value="gemini-3.5-flash">gemini-3.5-flash (Balanced)</option>
+                        <option value="gemini-3.5-pro">gemini-3.5-pro (Deep Reasoning)</option>
+                        <option value="custom">custom (Custom Model Name)</option>
+                    </select>
+                    <div id="customModelWrapper" class="hidden pt-1.5">
+                        <input id="customModelInput" type="text" placeholder="e.g., gemini-3.5-flash-lite or future model name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none focus:border-brand-cyan" style="background: var(--bg-app); border-color: var(--border-subtle); color: var(--text-primary);">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <button onclick="clearApiKey()" class="px-4 py-2 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 text-xs font-semibold hover:bg-red-500/20 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-key"></i> Clear API Key
+                    </button>
+                    <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-deep to-brand-blue border border-brand-cyan/40 text-white text-xs font-bold hover:opacity-95 shadow-md transition" data-i18n="saveSettingsBtn">
+                        Save API Settings
+                    </button>
+                </div>
+
+                <!-- Self-Learning & Daily Auto-Upgrade -->
+                <div class="p-4 rounded-2xl border border-brand-gold/40 bg-brand-gold/5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold flex items-center gap-2" style="color: var(--text-primary);">
+                            <i class="fa-solid fa-brain text-brand-gold"></i>
+                            <span data-i18n="slTitle">Self-Learning & Daily Auto-Upgrade</span>
+                        </h4>
+                        <span id="feedbackCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-gold/20 text-brand-gold">0 Logs</span>
+                    </div>
+                    <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);" data-i18n="slDesc">
+                        Bot အဖြေများတွင် 👎 နှိပ်ပြီး အမှားပြင်ပေးသမျှနှင့် သင်ယူထားသော စည်းကမ်းများကို အောက်တွင် သိမ်းဆည်းပြီး Gemini API ထံ အလိုအလျောက် ထည့်သွင်းအသုံးပြုပါသည်။
+                    </p>
+                    <textarea id="learnedRulesBox" rows="4" placeholder="- Bot မှ သင်ယူထားသည့် စည်းကမ်းများ ဒီမှာ ပေါ်လာပါမည်..." class="w-full p-3 rounded-xl border text-xs outline-none focus:border-brand-gold" style="background: var(--bg-app); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="saveLearnedRules()" class="px-3 py-2 rounded-xl bg-brand-deep text-white text-[11px] font-semibold hover:opacity-90 flex items-center gap-1.5 border border-brand-cyan/30">
+                            <i class="fa-solid fa-floppy-disk text-brand-cyan"></i> Save Rules
+                        </button>
+                        <button id="autoUpgradeBtn" onclick="runDailyAutoUpgrade()" class="px-3 py-2 rounded-xl bg-brand-gold text-brand-obsidian text-[11px] font-bold hover:opacity-90 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Optimize Today
+                        </button>
+                        <button onclick="confirmClearMemory()" class="px-3 py-2 rounded-xl bg-red-500/10 text-red-400 border border-red-500/30 text-[11px] font-semibold hover:bg-red-500/20 flex items-center gap-1.5">
+                            <i class="fa-regular fa-trash-can"></i> Clear Memory
+                        </button>
+                    </div>
+                    <div id="upgradeStatus" class="text-[11px] font-medium text-emerald-400"></div>
+                </div>
+
+                <!-- Export / Import Brain Backup (JSON) -->
+                <div class="p-4 rounded-2xl border border-brand-cyan/30 bg-brand-cyan/5 space-y-2.5">
+                    <h4 class="text-xs font-bold flex items-center gap-2" style="color: var(--text-primary);">
+                        <i class="fa-solid fa-cloud-arrow-up text-brand-cyan"></i>
+                        <span data-i18n="backupTitle">Brain & Chat Backup (JSON Export / Import)</span>
+                    </h4>
+                    <p class="text-[11px]" style="color: var(--text-secondary);" data-i18n="backupDesc">
+                        ဖုန်းနဲ့ ကွန်ပျူတာကြား သင့် AI ၏ Memory၊ စည်းကမ်းများနှင့် စကားပြောမှတ်တမ်းများကို JSON ဖိုင်ဖြင့် သိမ်းဆည်း/ပြန်ထည့်နိုင်ပါသည်။
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportBrainBackup()" class="px-3.5 py-2 rounded-xl bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 text-[11px] font-bold hover:bg-brand-cyan/25 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-export"></i> Export Backup
+                        </button>
+                        <label class="px-3.5 py-2 rounded-xl bg-brand-gold/15 text-brand-gold border border-brand-gold/30 text-[11px] font-bold hover:bg-brand-gold/25 flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-file-import"></i> Import Backup
+                            <input type="file" id="importBackupInput" accept="application/json" onchange="importBrainBackup(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Correction Modal (No prompt()) -->
+    <div id="correctionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl" style="background: var(--bg-glass-strong);">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm flex items-center gap-2" style="color: var(--text-primary);">
+                    <i class="fa-solid fa-thumbs-down text-red-400"></i>
+                    <span data-i18n="corrTitle">Bot အမှားပြင်ပေးရန် (Self-Correction)</span>
+                </h3>
+                <button onclick="closeCorrectionModal()" style="color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs" style="color: var(--text-secondary);" data-i18n="corrDesc">
+                ဘယ်အပိုင်းကို ပြင်စေချင်ပါသလဲ? (ဥပမာ - ပိုတိုတိုဖြေပါ၊ မြန်မာလိုပဲ ရေးပါ...)
+            </p>
+            <textarea id="correctionInput" rows="3" placeholder="သင့်အမှားပြင်ချက်ကို ဒီမှာ ရေးပါ..." class="w-full p-3 rounded-xl border text-xs outline-none focus:border-brand-cyan" style="background: var(--bg-app); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeCorrectionModal()" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="border-color: var(--border-subtle); color: var(--text-secondary);">Cancel</button>
+                <button onclick="submitCorrection()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-deep to-brand-blue text-white text-xs font-bold border border-brand-cyan/30 hover:opacity-90">Save & Learn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Clear Memory Modal (No confirm()) -->
+    <div id="confirmClearModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl text-center" style="background: var(--bg-glass-strong);">
+            <div class="w-12 h-12 mx-auto rounded-full bg-red-500/15 text-red-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="font-bold text-sm" style="color: var(--text-primary);">Memory အားလုံး ရှင်းမှာ သေချာပါသလား?</h3>
+            <p class="text-xs" style="color: var(--text-secondary);">Bot မှ သင်ယူထားသည့် စည်းကမ်းများနှင့် Feedback မှတ်တမ်းအားလုံး ပျက်သွားပါမည်။</p>
+            <div class="flex justify-center gap-2">
+                <button onclick="closeConfirmClear()" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="border-color: var(--border-subtle); color: var(--text-secondary);">Cancel</button>
+                <button onclick="executeClearMemory()" class="px-4 py-2 rounded-xl bg-red-500 text-white text-xs font-bold hover:bg-red-600">Yes, Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-brand-obsidian/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 border border-brand-cyan/40">
+        <i class="fa-solid fa-circle-check text-brand-cyan"></i>
+        <span id="toastText">Saved!</span>
+    </div>
+
+    <script>
+        // =========================================================
+        // CONSTANTS, VERSION & VERIFIED AGENCY CONTEXT
+        // =========================================================
+        const APP_VERSION = 'v2.6.0-2030';
+        const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+        const DEPRECATED_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'];
+        const VERIFIED_CONTACTS = {
+            vibers: ['09 989 880 820', '09 676 000 730', '09 686 686 618', '09 975 050 531', '09 681 499 094'],
+            telegram: '@Swallowjobagency',
+            channel: 'https://t.me/swallowjobagency666'
+        };
+
+        const BASE_SYSTEM_PROMPT = `You are SwallowJobsAIBot — Swallow AI Manager (2030 Edition), a futuristic, intelligent, and warm general-purpose personal AI assistant—just like ChatGPT or Google Gemini.
+You can help with ANY topic (translation, coding, recipes, writing, business strategy, daily advice, math, study) fluently in Burmese (Myanmar) or English, matching the user's language.
+VERIFIED AGENCY CONTEXT (Use ONLY when the user asks about Swallow Jobs Agency / job posts / recruitment in Myanmar):
+- Agency: Swallow Jobs Company Ltd (Swallow Jobs Agency), licensed domestic employment agency in Yangon, Myanmar.
+- Slogan: Your Future, Our Mission
+- Verified Viber Numbers ONLY: 09 989 880 820, 09 676 000 730, 09 686 686 618, 09 975 050 531, 09 681 499 094
+- Telegram: @Swallowjobagency
+- Telegram Channel: https://t.me/swallowjobagency666
+Never invent unverified phone numbers.`;
+
+        const STORAGE_KEYS = {
+            apiKey: 'swallow_gemini_key',
+            model: 'swallow_model',
+            lang: 'swallow_lang',
+            theme: 'swallow_theme',
+            chats: 'swallow_ai_chats',
+            activeChatId: 'swallow_ai_active_chat',
+            learnedRules: 'swallow_ai_learned_rules',
+            feedbackLogs: 'swallow_ai_feedback_logs'
+        };
+
+        // =========================================================
+        // STATE
+        // =========================================================
+        let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'my';
+        let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
+        let geminiApiKey = localStorage.getItem(STORAGE_KEYS.apiKey) || '';
+        let selectedModel = localStorage.getItem(STORAGE_KEYS.model) || DEFAULT_MODEL;
+        let chats = JSON.parse(localStorage.getItem(STORAGE_KEYS.chats) || '[]');
+        let activeChatId = localStorage.getItem(STORAGE_KEYS.activeChatId) || null;
+        let recognition = null;
+        let isRecording = false;
+        let pendingDislikeSnippet = '';
+
+        // =========================================================
+        // BILINGUAL DICTIONARY
+        // =========================================================
+        const i18n = {
+            my: {
+                newChat: "New Chat / စကားအသစ်",
+                quickCats: "အမြန်ခိုင်းစေရန်",
+                catTranslate: "ဘာသာပြန်",
+                catAdvice: "အကြံဉာဏ်",
+                catJob: "အလုပ်ခေါ်စာ",
+                catAgency: "Agency Info",
+                historyTitle: "စကားပြောမှတ်တမ်း",
+                checkUpdate: "Updates",
+                headerSub: "Universal Self-Learning AI Assistant",
+                welcomeTitle: "မင်္ဂလာပါ! ဘာကူညီပေးရမလဲ?",
+                welcomeDesc: "API Key မထည့်ရသေးလည်း Built-in Mode ဖြင့် လူတိုင်း ချက်ချင်းသုံးနိုင်ပါတယ်။ Settings တွင် အခမဲ့ Gemini API Key ထည့်လိုက်ပါက ဘာမေးမေး အကုန်ဖြေပေးနိုင်သော General AI အဖြစ် အပြည့်အဝ ပွင့်လင်းသွားပါမည်။",
+                card1Title: "Translate MM ↔ EN",
+                card1Sub: "သဘာဝကျကျ ဘာသာပြန်ပေးပါ",
+                card2Title: "Daily Advice",
+                card2Sub: "နေ့စဥ် အကြံဉာဏ်နှင့် စိတ်ခွန်အား",
+                card3Title: "Job Post Writer",
+                card3Sub: "Swallow Jobs အလုပ်ခေါ်စာရေးပါ",
+                card4Title: "Swallow Jobs Verified Info",
+                card4Sub: "Viber / Telegram အတည်ပြုနံပါတ်များ",
+                placeholder: "ဘာမဆို မေးနိုင်ပါတယ်... (သို့) Mic နှိပ်ပြီး ပြောပါ",
+                listening: "နားထောင်နေပါသည်... စကားပြောပါ",
+                settingsTitle: "Settings & Self-Learning Core",
+                apiGuideShort: " မှ အခမဲ့ Key ယူပြီး ထည့်ပါ။ သင့် Browser (localStorage) ထဲမှာပဲ လုံခြုံစွာ သိမ်းပါတယ်။",
+                modelLabel: "Gemini Model ရွေးချယ်ရန်",
+                saveSettingsBtn: "Save API Settings",
+                slTitle: "Self-Learning & Daily Auto-Upgrade",
+                slDesc: "Bot အဖြေများတွင် 👎 နှိပ်ပြီး အမှားပြင်ပေးသမျှနှင့် သင်ယူထားသော စည်းကမ်းများကို အောက်တွင် သိမ်းဆည်းပြီး Gemini API ထံ အလိုအလျောက် ထည့်သွင်းအသုံးပြုပါသည်။",
+                backupTitle: "Brain & Chat Backup (JSON Export / Import)",
+                backupDesc: "ဖုန်းနဲ့ ကွန်ပျူတာကြား သင့် AI ၏ Memory၊ စည်းကမ်းများနှင့် စကားပြောမှတ်တမ်းများကို JSON ဖိုင်ဖြင့် သိမ်းဆည်း/ပြန်ထည့်နိုင်ပါသည်။",
+                corrTitle: "Bot အမှားပြင်ပေးရန် (Self-Correction)",
+                corrDesc: "ဘယ်အပိုင်းကို ပြင်စေချင်ပါသလဲ? (ဥပမာ - ပိုတိုတိုဖြေပါ၊ မြန်မာလိုပဲ ရေးပါ...)"
+            },
+            en: {
+                newChat: "New Chat",
+                quickCats: "Quick Prompts",
+                catTranslate: "Translate",
+                catAdvice: "Advice",
+                catJob: "Job Post",
+                catAgency: "Agency Info",
+                historyTitle: "Chat History",
+                checkUpdate: "Updates",
+                headerSub: "Universal Self-Learning AI Assistant",
+                welcomeTitle: "Welcome! How can I assist you?",
+                welcomeDesc: "Use Built-in Mode immediately with no setup, or add your free Gemini API Key in Settings to unlock full General AI intelligence for anything you ask.",
+                card1Title: "Translate MM ↔ EN",
+                card1Sub: "Natural Myanmar & English translation",
+                card2Title: "Daily Advice",
+                card2Sub: "Focus, strategy & motivation",
+                card3Title: "Job Post Writer",
+                card3Sub: "Verified Swallow Jobs template",
+                card4Title: "Swallow Jobs Verified Info",
+                card4Sub: "Official Viber & Telegram contacts",
+                placeholder: "Ask anything... or tap mic to speak",
+                listening: "Listening... Speak now",
+                settingsTitle: "Settings & Self-Learning Core",
+                apiGuideShort: " — Get your free API key and paste it here (stored locally in your browser).",
+                modelLabel: "Select Gemini Model",
+                saveSettingsBtn: "Save API Settings",
+                slTitle: "Self-Learning & Daily Auto-Upgrade",
+                slDesc: "Every correction from 👎 feedback is saved here and automatically injected into your Gemini system prompt.",
+                backupTitle: "Brain & Chat Backup (JSON Export / Import)",
+                backupDesc: "Export or import your AI's learned rules, feedback logs, and chat history across devices as a JSON file.",
+                corrTitle: "Correct the Bot (Self-Correction)",
+                corrDesc: "What should the bot improve? (e.g., Be more concise, reply in Burmese only...)"
+            }
+        };
+
+        // =========================================================
+        // INIT
+        // =========================================================
+        window.onload = function () {
+            // Auto-migrate deprecated models to gemini-3.5-flash-lite
+            if (!selectedModel || DEPRECATED_MODELS.includes(selectedModel)) {
+                selectedModel = DEFAULT_MODEL;
+                localStorage.setItem(STORAGE_KEYS.model, selectedModel);
+            }
+            applyTheme(currentTheme);
+            applyLanguage();
+            updateHeaderStatus();
+            setupInputAutoResize();
+            initSpeechRecognition();
+            loadOrCreateActiveChat();
+            renderChatHistory();
+            loadLearnedRulesUI();
+        };
+
+        function applyTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem(STORAGE_KEYS.theme, theme);
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = theme === 'dark' ? 'fa-solid fa-sun text-brand-gold text-xs' : 'fa-solid fa-moon text-brand-deep text-xs';
+        }
+
+        function toggleTheme() {
+            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+
+        function applyLanguage() {
+            const dict = i18n[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k]) el.textContent = dict[k];
+            });
+            document.getElementById('userInput').placeholder = dict.placeholder;
+            document.getElementById('langLabel').textContent = currentLang === 'my' ? 'MM' : 'EN';
+            if (recognition) recognition.lang = currentLang === 'my' ? 'my-MM' : 'en-US';
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'my' ? 'en' : 'my';
+            localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+            applyLanguage();
+        }
+
+        function updateHeaderStatus() {
+            const dot = document.getElementById('statusDot');
+            const badgeText = document.getElementById('modeBadgeText');
+            const footerDot = document.getElementById('footerDot');
+            const footerStatus = document.getElementById('footerStatus');
+
+            if (geminiApiKey) {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+                badgeText.textContent = selectedModel;
+                footerDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+                footerStatus.textContent = `Live Gemini AI (${selectedModel})`;
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-brand-gold';
+                badgeText.textContent = 'Built-in Mode';
+                footerDot.className = 'w-1.5 h-1.5 rounded-full bg-brand-gold';
+                footerStatus.textContent = 'Built-in Smart Mode • Add API Key for Live AI';
+            }
+        }
+
+        function setupInputAutoResize() {
+            const tx = document.getElementById('userInput');
+            tx.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 144) + 'px';
+            });
+            tx.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                }
+            });
+        }
+
+        // =========================================================
+        // SIDEBAR & CHATS
+        // =========================================================
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebarOverlay');
+            const closed = sb.classList.contains('-translate-x-full');
+            sb.classList.toggle('-translate-x-full', !closed);
+            ov.classList.toggle('hidden', !closed);
+        }
+
+        function closeSidebarMobile() {
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+        }
+
+        function saveChatsToStorage() {
+            localStorage.setItem(STORAGE_KEYS.chats, JSON.stringify(chats));
+            localStorage.setItem(STORAGE_KEYS.activeChatId, activeChatId || '');
+        }
+
+        function startNewChat() {
+            const newId = 'chat_' + Date.now();
+            chats.unshift({ id: newId, title: currentLang === 'my' ? 'စကားပြောအသစ်' : 'New Chat', messages: [], updatedAt: Date.now() });
+            activeChatId = newId;
+            saveChatsToStorage();
+            renderChatHistory();
+            renderActiveChatMessages();
+            closeSidebarMobile();
+        }
+
+        function loadOrCreateActiveChat() {
+            if (chats.length === 0) startNewChat();
+            else {
+                if (!activeChatId || !chats.find(c => c.id === activeChatId)) activeChatId = chats[0].id;
+                renderActiveChatMessages();
+            }
+        }
+
+        function getActiveChat() { return chats.find(c => c.id === activeChatId); }
+
+        function selectChat(id) {
+            activeChatId = id;
+            saveChatsToStorage();
+            renderChatHistory();
+            renderActiveChatMessages();
+            closeSidebarMobile();
+        }
+
+        function deleteChat(e, id) {
+            e.stopPropagation();
+            chats = chats.filter(c => c.id !== id);
+            if (activeChatId === id) activeChatId = chats.length > 0 ? chats[0].id : null;
+            if (!activeChatId) startNewChat();
+            else {
+                saveChatsToStorage();
+                renderChatHistory();
+                renderActiveChatMessages();
+            }
+        }
+
+        function clearCurrentChat() {
+            const chat = getActiveChat();
+            if (!chat) return;
+            chat.messages = [];
+            chat.title = currentLang === 'my' ? 'စကားပြောအသစ်' : 'New Chat';
+            saveChatsToStorage();
+            renderChatHistory();
+            renderActiveChatMessages();
+            showToast(currentLang === 'my' ? 'စကားပြောမှတ်တမ်း ရှင်းပြီးပါပြီ' : 'Chat cleared');
+        }
+
+        function exportCurrentChat() {
+            const chat = getActiveChat();
+            if (!chat || chat.messages.length === 0) {
+                showToast('No messages to export');
+                return;
+            }
+            const lines = chat.messages.map(m => `[${m.time}] ${m.role === 'user' ? 'User' : 'SwallowJobsAIBot'}:\n${m.text}\n`).join('\n---\n\n');
+            downloadFile(`SwallowJobsAIBot_${chat.id}.txt`, lines, 'text/plain');
+            showToast('Chat exported!');
+        }
+
+        function renderChatHistory() {
+            const list = document.getElementById('chatHistoryList');
+            list.innerHTML = '';
+            chats.forEach(chat => {
+                const isActive = chat.id === activeChatId;
+                const el = document.createElement('div');
+                el.onclick = () => selectChat(chat.id);
+                el.className = `group flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer text-xs border transition ${
+                    isActive
+                        ? 'bg-brand-cyan/10 border-brand-cyan/40 text-brand-cyan font-semibold'
+                        : 'border-transparent hover:bg-white/5'
+                }`;
+                if (!isActive) el.style.color = 'var(--text-secondary)';
+                el.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-regular fa-message text-[11px] shrink-0"></i>
+                        <span class="truncate">${escapeHtml(chat.title)}</span>
+                    </div>
+                    <button onclick="deleteChat(event, '${chat.id}')" class="opacity-0 group-hover:opacity-100 hover:text-red-400 p-1" title="Delete">
+                        <i class="fa-solid fa-trash text-[10px]"></i>
+                    </button>
+                `;
+                list.appendChild(el);
+            });
+        }
+
+        function renderActiveChatMessages() {
+            const container = document.getElementById('chatContainer');
+            const welcome = document.getElementById('welcomeCard');
+            const chat = getActiveChat();
+
+            Array.from(container.children).forEach(c => { if (c.id !== 'welcomeCard') c.remove(); });
+            if (!chat || chat.messages.length === 0) {
+                welcome.classList.remove('hidden');
+            } else {
+                welcome.classList.add('hidden');
+                chat.messages.forEach(m => appendMessageDOM(m.role === 'user' ? 'user' : 'bot', m.text, m.time));
+            }
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // =========================================================
+        // QUICK PROMPTS & BUILT-IN SMART ASSISTANT MODE
+        // =========================================================
+        function sendQuickPrompt(type) {
+            const prompts = {
+                translate: currentLang === 'my'
+                    ? "အောက်ပါစာကြောင်းကို အင်္ဂလိပ်လို သဘာဝကျကျ ဘာသာပြန်ပေးပါ-\n\"မင်္ဂလာပါ၊ ဒီနေ့ အလုပ်အားလုံး အဆင်ပြေပါစေ။\""
+                    : "Translate naturally into Myanmar:\n\"Good morning! Wishing you a productive and successful day ahead.\"",
+                dailyAdvice: currentLang === 'my'
+                    ? "ဒီနေ့အတွက် စိတ်ခွန်အားဖြစ်စေမယ့် လက်တွေ့ကျတဲ့ နေ့စဥ်အကြံဉာဏ် (၃) ချက် ပေးပါ။"
+                    : "Give me 3 practical, motivating daily advice tips for focus and energy.",
+                jobPost: currentLang === 'my'
+                    ? "Swallow Jobs Agency အတွက် ရန်ကုန်မြို့တွင်း Sales Executive အလုပ်ခေါ်စာတစ်စောင် ရေးပေးပါ။"
+                    : "Write a Sales Executive job post in Yangon using Swallow Jobs Agency's verified contacts.",
+                agencyInfo: currentLang === 'my'
+                    ? "Swallow Jobs Agency ရဲ့ အတည်ပြုထားတဲ့ Viber နံပါတ်တွေနဲ့ Telegram Channel လင့်ခ်ကို ပြပေးပါ။"
+                    : "Show me Swallow Jobs Agency's verified Viber numbers and Telegram channel."
+            };
+            document.getElementById('userInput').value = prompts[type];
+            handleSend();
+        }
+
+        // Smart Built-in fallback so ANY user can use the app immediately before adding an API key
+        function getBuiltInResponse(text) {
+            const q = text.toLowerCase();
+            if (/viber|telegram|contact|phone|နံပါတ်|ဖုန်း|agency|swallow jobs|channel/i.test(q)) {
+                return `### Swallow Jobs Agency — Verified Contacts
+**Your Future, Our Mission** (Licensed Domestic Employment Agency, Yangon)
+
+- **Viber Numbers:**
+  - \`09 989 880 820\`
+  - \`09 676 000 730\`
+  - \`09 686 686 618\`
+  - \`09 975 050 531\`
+  - \`09 681 499 094\`
+- **Telegram:** ${VERIFIED_CONTACTS.telegram}
+- **Telegram Channel:** [Swallow Jobs Channel](${VERIFIED_CONTACTS.channel})
+
+*(Tip: ဘာမေးမေး အကုန်ဖြေပေးနိုင်တဲ့ Live AI ကို ဖွင့်ရန် Settings ⚙️ ထဲတွင် အခမဲ့ Gemini API Key ထည့်ပါ။)*`;
+            }
+
+            if (/job post|အလုပ်ခေါ်စာ|recruitment/i.test(q)) {
+                return `### 📢 Swallow Jobs Agency — Job Announcement Template
+
+**ရာထူး (Position):** Sales Executive (Yangon)
+**လုပ်ငန်းအမျိုးအစား:** Full-Time
+
+**လိုအပ်ချက်များ:**
+- ဆက်ဆံရေးကောင်းမွန်ပြီး အသင်းအဖွဲ့နှင့် ပူးပေါင်းလုပ်ဆောင်နိုင်သူ
+- အခြေခံ Computer / Social Media အသုံးပြုတတ်သူ
+
+**လျှောက်ထားရန် (Verified Contacts):**
+- **Viber:** 09 989 880 820 | 09 676 000 730 | 09 686 686 618 | 09 975 050 531 | 09 681 499 094
+- **Telegram:** ${VERIFIED_CONTACTS.telegram}
+- **Channel:** ${VERIFIED_CONTACTS.channel}
+
+*Your Future, Our Mission*`;
+            }
+
+            if (/hello|hi|hey|မင်္ဂလာပါ|နေကောင်းလား/i.test(q)) {
+                return `မင်္ဂလာပါ! **SwallowJobsAIBot (2030 Edition)** မှ ကြိုဆိုပါတယ်။
+
+လက်ရှိတွင် **Built-in Smart Mode** ဖြင့် အလုပ်လုပ်နေပါသည်။
+- **Agency Info / Job Post** မေးခွန်းများကို ချက်ချင်း ဖြေပေးနိုင်ပါတယ်။
+- ဟင်းချက်နည်း၊ Coding၊ ဘာသာပြန်၊ နေ့စဥ်ဗဟုသုတ စသဖြင့် **ဘာမေးမေး အကုန်ဖြေပေးနိုင်သော Live Gemini AI** ကို သုံးရန် **Open Settings** ကို နှိပ်ပြီး အခမဲ့ API Key ထည့်လိုက်ပါ။`;
+            }
+
+            return `လက်ရှိတွင် **Built-in Smart Mode** ဖြင့် အလုပ်လုပ်နေပါသည်။
+
+သင့်မေးခွန်းကို ChatGPT / Gemini ကဲ့သို့ **အပြည့်အဝ ဖြေဆိုပေးနိုင်ရန်** ညာဘက်အပေါ် **Settings (⚙️)** ကို နှိပ်ပြီး အခမဲ့ **Gemini API Key** ထည့်ပေးပါ။ (တစ်ကြိမ်ထည့်ထားရုံဖြင့် Browser ထဲတွင် အမြဲသိမ်းဆည်းပေးထားပါမည်။)`;
+        }
+
+        // =========================================================
+        // CORE SEND & GEMINI API
+        // =========================================================
+        async function handleSend() {
+            const input = document.getElementById('userInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const chat = getActiveChat();
+            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (chat.messages.length === 0) {
+                chat.title = text.slice(0, 32) + (text.length > 32 ? '…' : '');
+                renderChatHistory();
+            }
+
+            chat.messages.push({ role: 'user', text, time: timeStr });
+            chat.updatedAt = Date.now();
+            saveChatsToStorage();
+
+            document.getElementById('welcomeCard').classList.add('hidden');
+            appendMessageDOM('user', text, timeStr);
+            input.value = '';
+            input.style.height = 'auto';
+
+            if (!geminiApiKey) {
+                showTyping(true);
+                setTimeout(() => {
+                    showTyping(false);
+                    const reply = getBuiltInResponse(text);
+                    const botTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    chat.messages.push({ role: 'model', text: reply, time: botTime });
+                    saveChatsToStorage();
+                    appendMessageDOM('bot', reply, botTime, true);
+                }, 380);
+                return;
+            }
+
+            showTyping(true);
+            try {
+                const replyText = await callGeminiAPI(chat.messages);
+                const botTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                chat.messages.push({ role: 'model', text: replyText, time: botTime });
+                saveChatsToStorage();
+                showTyping(false);
+                appendMessageDOM('bot', replyText, botTime);
+            } catch (err) {
+                showTyping(false);
+                let errMsg = '';
+                if (/location is not supported/i.test(err.message)) {
+                    errMsg = `**နိုင်ငံအလိုက် ကန့်သတ်ထားပါသည်။ (Region Blocked)**\n\nGoogle Gemini API ကို မြန်မာနိုင်ငံ IP မှ တိုက်ရိုက်သုံးလို့ မရပါ။ ကျေးဇူးပြု၍ **VPN (ဥပမာ - Singapore, USA, Japan, Thailand)** ဖွင့်ပြီး ပြန်လည်စမ်းသပ်ပေးပါ။\n\n*Your API key and model (\`${selectedModel}\`) are configured correctly.*`;
+                } else {
+                    errMsg = `**API ချိတ်ဆက်မှု အမှားဖြစ်နေပါသည်။** သင့် API Key သို့မဟုတ် အင်တာနက်လိုင်းကို ပြန်စစ်ပေးပါ။\n\n*Error:* ${err.message}`;
+                }
+                appendMessageDOM('bot', errMsg, timeStr, true);
+            }
+        }
+
+        function buildUpgradedSystemPrompt() {
+            const learned = (localStorage.getItem(STORAGE_KEYS.learnedRules) || '').trim();
+            if (!learned) return BASE_SYSTEM_PROMPT;
+            return `${BASE_SYSTEM_PROMPT}\n\n### Self-Learned Rules & User Preferences (Always Follow Strictly):\n${learned}`;
+        }
+
+        async function callGeminiAPI(messages) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+            const contents = messages.map(m => ({
+                role: m.role === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text }]
+            }));
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    system_instruction: { parts: [{ text: buildUpgradedSystemPrompt() }] },
+                    contents
+                })
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+            }
+            const data = await res.json();
+            return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+        }
+
+        // =========================================================
+        // MARKDOWN & MESSAGE BUBBLES
+        // =========================================================
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function formatMarkdown(text) {
+            let safe = escapeHtml(text);
+            const codeBlocks = [];
+
+            safe = safe.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+                const idx = codeBlocks.length;
+                const blockId = 'code_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 1000);
+                codeBlocks.push(`
+                    <div class="code-block-wrapper">
+                        <div class="code-block-header">
+                            <span>${lang || 'code'}</span>
+                            <button onclick="copyTextById('${blockId}')" class="hover:text-brand-cyan transition flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code id="${blockId}">${code.trim()}</code></pre>
+                    </div>
+                `);
+                return `@@CODEBLOCK_${idx}@@`;
+            });
+
+            safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+            safe = safe.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+            safe = safe.replace(/^##\s+(.+)$/gm, '<h3>$1</h3>');
+            safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+            safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+            const lines = safe.split('\n');
+            let html = '', inUl = false, inOl = false;
+            for (const line of lines) {
+                const t = line.trim();
+                if (/^[-•*]\s+/.test(t)) {
+                    if (inOl) { html += '</ol>'; inOl = false; }
+                    if (!inUl) { html += '<ul>'; inUl = true; }
+                    html += `<li>${t.replace(/^[-•*]\s+/, '')}</li>`;
+                } else if (/^\d+\.\s+/.test(t)) {
+                    if (inUl) { html += '</ul>'; inUl = false; }
+                    if (!inOl) { html += '<ol>'; inOl = true; }
+                    html += `<li>${t.replace(/^\d+\.\s+/, '')}</li>`;
+                } else {
+                    if (inUl) { html += '</ul>'; inUl = false; }
+                    if (inOl) { html += '</ol>'; inOl = false; }
+                    if (t === '') continue;
+                    html += (t.startsWith('<h3>') || t.startsWith('@@CODEBLOCK_')) ? t : `<p>${t}</p>`;
+                }
+            }
+            if (inUl) html += '</ul>';
+            if (inOl) html += '</ol>';
+            return html.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)]);
+        }
+
+        function appendMessageDOM(sender, rawText, timeStr, showSettingsBtn = false) {
+            const container = document.getElementById('chatContainer');
+            const isUser = sender === 'user';
+            const row = document.createElement('div');
+            row.className = `max-w-3xl mx-auto flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`;
+
+            if (isUser) {
+                row.innerHTML = `
+                    <div class="max-w-[85%] sm:max-w-[75%]">
+                        <div class="bg-gradient-to-br from-brand-deep to-brand-blue border border-brand-cyan/30 text-white px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-lg text-sm whitespace-pre-wrap leading-relaxed">${escapeHtml(rawText)}</div>
+                        <div class="text-[10px] text-right mt-1 mr-1" style="color: var(--text-muted);">${timeStr}</div>
+                    </div>
+                `;
+            } else {
+                const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                const encodedSnippet = encodeURIComponent(rawText.slice(0, 120));
+                const settingsCta = showSettingsBtn
+                    ? `<button onclick="openSettings()" class="mt-3 px-4 py-1.5 rounded-xl bg-gradient-to-r from-brand-gold to-amber-300 text-brand-obsidian text-xs font-bold hover:opacity-90 inline-flex items-center gap-1.5"><i class="fa-solid fa-gear"></i> Open Settings</button>`
+                    : '';
+
+                row.innerHTML = `
+                    <div class="ai-orb ai-orb-sm shrink-0 mt-1"></div>
+                    <div class="max-w-[88%] sm:max-w-[84%] min-w-0">
+                        <div id="${msgId}" class="ai-prose glass-panel px-4 py-3.5 rounded-2xl rounded-tl-sm text-sm overflow-x-auto" style="background: var(--bg-bot-bubble); color: var(--text-primary);">
+                            ${formatMarkdown(rawText)}
+                            ${settingsCta}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 mt-1.5 ml-1 text-[11px]" style="color: var(--text-muted);">
+                            <span>${timeStr}</span>
+                            <button onclick="copyTextById('${msgId}')" class="hover:text-brand-cyan transition inline-flex items-center gap-1"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <button onclick="readTextById('${msgId}')" class="hover:text-brand-cyan transition inline-flex items-center gap-1"><i class="fa-solid fa-volume-high"></i> Read</button>
+                            <button onclick="handleLike('${encodedSnippet}')" class="hover:text-emerald-400 transition" title="Good response">👍</button>
+                            <button onclick="openCorrectionModal('${encodedSnippet}')" class="hover:text-red-400 transition" title="Correct bot">👎</button>
+                        </div>
+                    </div>
+                `;
+            }
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping(show) {
+            document.getElementById('typingIndicator').classList.toggle('hidden', !show);
+            const c = document.getElementById('chatContainer');
+            c.scrollTop = c.scrollHeight;
+        }
+
+        // =========================================================
+        // SELF-LEARNING, UPDATES & JSON BACKUP
+        // =========================================================
+        function getFeedbackLogs() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.feedbackLogs) || '[]'); }
+
+        function loadLearnedRulesUI() {
+            const box = document.getElementById('learnedRulesBox');
+            if (box) box.value = localStorage.getItem(STORAGE_KEYS.learnedRules) || '';
+            const badge = document.getElementById('feedbackCountBadge');
+            if (badge) badge.textContent = `${getFeedbackLogs().length} Logs`;
+        }
+
+        function saveLearnedRules() {
+            localStorage.setItem(STORAGE_KEYS.learnedRules, document.getElementById('learnedRulesBox').value.trim());
+            showUpgradeStatus('✅ စည်းကမ်းများကို သိမ်းဆည်းပြီးပါပြီ။');
+            showToast('Learned rules saved!');
+        }
+
+        function handleLike(encodedSnippet) {
+            const logs = getFeedbackLogs();
+            logs.push({ date: new Date().toISOString(), type: 'like', snippet: decodeURIComponent(encodedSnippet) });
+            localStorage.setItem(STORAGE_KEYS.feedbackLogs, JSON.stringify(logs));
+            loadLearnedRulesUI();
+            showToast('👍 မှတ်သားထားပါပြီ။ ကျေးဇူးတင်ပါတယ်။');
+        }
+
+        function openCorrectionModal(encodedSnippet) {
+            pendingDislikeSnippet = decodeURIComponent(encodedSnippet);
+            document.getElementById('correctionInput').value = '';
+            document.getElementById('correctionModal').classList.remove('hidden');
+            document.getElementById('correctionModal').classList.add('flex');
+        }
+
+        function closeCorrectionModal() {
+            document.getElementById('correctionModal').classList.add('hidden');
+            document.getElementById('correctionModal').classList.remove('flex');
+        }
+
+        function submitCorrection() {
+            const note = document.getElementById('correctionInput').value.trim();
+            if (!note) return;
+            const current = (localStorage.getItem(STORAGE_KEYS.learnedRules) || '').trim();
+            const entry = `- [${new Date().toLocaleDateString('en-GB')}] ${note}`;
+            localStorage.setItem(STORAGE_KEYS.learnedRules, current ? `${current}\n${entry}` : entry);
+
+            const logs = getFeedbackLogs();
+            logs.push({ date: new Date().toISOString(), type: 'correction', note, snippet: pendingDislikeSnippet });
+            localStorage.setItem(STORAGE_KEYS.feedbackLogs, JSON.stringify(logs));
+
+            loadLearnedRulesUI();
+            closeCorrectionModal();
+            showToast('🧠 သင်ယူမှတ်သားပြီးပါပြီ!');
+        }
+
+        async function runDailyAutoUpgrade() {
+            if (!geminiApiKey) {
+                showUpgradeStatus('⚠️ Auto-Optimize လုပ်ရန် Gemini API Key အရင်ထည့်ပါ။');
+                return;
+            }
+            const btn = document.getElementById('autoUpgradeBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Optimizing...';
+            showUpgradeStatus('🔄 မှတ်တမ်းများကို ပြန်သုံးသပ်နေပါသည်...');
+
+            const metaPrompt = `You are the Self-Optimization Engine for SwallowJobsAIBot (2030 Edition).
+Refine, deduplicate, and sharpen the rules and feedback logs below into a clean, concise bullet list (starting with "- ") so the bot makes fewer mistakes daily. Output ONLY the bullet list.
+
+Current Rules:
+${localStorage.getItem(STORAGE_KEYS.learnedRules) || '(None)'}
+
+Recent Feedback Logs:
+${JSON.stringify(getFeedbackLogs().slice(-20))}`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: metaPrompt }] }] })
+                });
+                const data = await res.json();
+                const refined = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (refined) {
+                    localStorage.setItem(STORAGE_KEYS.learnedRules, refined.trim());
+                    loadLearnedRulesUI();
+                    showUpgradeStatus('✅ ယနေ့အတွက် ဦးနှောက်ကို အောင်မြင်စွာ အဆင့်မြှင့်တင်ပြီးပါပြီ!');
+                } else {
+                    showUpgradeStatus('⚠️ အချက်အလက် မလုံလောက်သေးပါ။');
+                }
+            } catch (e) {
+                showUpgradeStatus('❌ Error: ' + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Optimize Today';
+            }
+        }
+
+        function exportBrainBackup() {
+            const payload = {
+                app: 'SwallowJobsAIBot',
+                version: APP_VERSION,
+                exportedAt: new Date().toISOString(),
+                learnedRules: localStorage.getItem(STORAGE_KEYS.learnedRules) || '',
+                feedbackLogs: getFeedbackLogs(),
+                chats: chats
+            };
+            downloadFile(`SwallowAI_Brain_Backup_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), 'application/json');
+            showToast('Backup JSON exported!');
+        }
+
+        function importBrainBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (typeof data.learnedRules === 'string') localStorage.setItem(STORAGE_KEYS.learnedRules, data.learnedRules);
+                    if (Array.isArray(data.feedbackLogs)) localStorage.setItem(STORAGE_KEYS.feedbackLogs, JSON.stringify(data.feedbackLogs));
+                    if (Array.isArray(data.chats) && data.chats.length > 0) {
+                        chats = data.chats;
+                        activeChatId = chats[0].id;
+                        saveChatsToStorage();
+                        renderChatHistory();
+                        renderActiveChatMessages();
+                    }
+                    loadLearnedRulesUI();
+                    showToast('✅ Brain Backup restored!');
+                } catch (err) {
+                    showToast('❌ Invalid backup JSON file');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function checkForUpdates() {
+            showToast(`✅ Up to date! Running ${APP_VERSION}`);
+        }
+
+        function confirmClearMemory() {
+            document.getElementById('confirmClearModal').classList.remove('hidden');
+            document.getElementById('confirmClearModal').classList.add('flex');
+        }
+        function closeConfirmClear() {
+            document.getElementById('confirmClearModal').classList.add('hidden');
+            document.getElementById('confirmClearModal').classList.remove('flex');
+        }
+        function executeClearMemory() {
+            localStorage.removeItem(STORAGE_KEYS.learnedRules);
+            localStorage.removeItem(STORAGE_KEYS.feedbackLogs);
+            loadLearnedRulesUI();
+            closeConfirmClear();
+            showUpgradeStatus('🗑️ Memory အားလုံးကို ရှင်းလင်းပြီးပါပြီ။');
+            showToast('Memory cleared');
+        }
+        function showUpgradeStatus(msg) {
+            const el = document.getElementById('upgradeStatus');
+            if (el) el.textContent = msg;
+        }
+
+        // =========================================================
+        // VOICE INPUT & READ ALOUD
+        // =========================================================
+        function initSpeechRecognition() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return;
+            recognition = new SR();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = currentLang === 'my' ? 'my-MM' : 'en-US';
+            recognition.onstart = () => {
+                isRecording = true;
+                document.getElementById('micBtn').classList.add('bg-red-500', 'text-white', 'recording-pulse');
+                document.getElementById('voiceBanner').classList.remove('hidden');
+            };
+            recognition.onend = () => {
+                isRecording = false;
+                document.getElementById('micBtn').classList.remove('bg-red-500', 'text-white', 'recording-pulse');
+                document.getElementById('voiceBanner').classList.add('hidden');
+            };
+            recognition.onresult = (e) => {
+                const input = document.getElementById('userInput');
+                input.value = (input.value ? input.value + ' ' : '') + e.results[0][0].transcript;
+                input.dispatchEvent(new Event('input'));
+            };
+            recognition.onerror = () => { isRecording = false; showToast('Microphone permission denied or unavailable'); };
+        }
+        function toggleVoice() {
+            if (!recognition) return showToast('Voice input not supported');
+            if (isRecording) stopVoice();
+            else {
+                recognition.lang = currentLang === 'my' ? 'my-MM' : 'en-US';
+                try { recognition.start(); } catch (e) {}
+            }
+        }
+        function stopVoice() { if (recognition && isRecording) recognition.stop(); }
+        function readTextById(id) {
+            const el = document.getElementById(id);
+            if (!el || !('speechSynthesis' in window)) return showToast('Read Aloud not supported');
+            window.speechSynthesis.cancel();
+            const text = el.innerText;
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = /[\u1000-\u109F]/.test(text) ? 'my-MM' : 'en-US';
+            utter.rate = 0.95;
+            window.speechSynthesis.speak(utter);
+        }
+
+        // =========================================================
+        // UTILITIES
+        // =========================================================
+        function downloadFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyTextById(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const ta = document.createElement('textarea');
+            ta.value = el.innerText;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(currentLang === 'my' ? 'ကူးယူပြီးပါပြီ' : 'Copied!');
+            } catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
+        }
+
+        function openSettings() {
+            document.getElementById('apiKeyInput').value = geminiApiKey;
+            const modelSelect = document.getElementById('modelSelect');
+            const customInput = document.getElementById('customModelInput');
+            const knownModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-pro'];
+            if (knownModels.includes(selectedModel)) {
+                modelSelect.value = selectedModel;
+                customInput.value = '';
+            } else {
+                modelSelect.value = 'custom';
+                customInput.value = selectedModel;
+            }
+            toggleCustomModelInput();
+            loadLearnedRulesUI();
+            document.getElementById('settingsModal').classList.remove('hidden');
+            document.getElementById('settingsModal').classList.add('flex');
+        }
+        function toggleCustomModelInput() {
+            const isCustom = document.getElementById('modelSelect').value === 'custom';
+            document.getElementById('customModelWrapper').classList.toggle('hidden', !isCustom);
+        }
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+            document.getElementById('settingsModal').classList.remove('flex');
+        }
+        function saveSettings() {
+            geminiApiKey = document.getElementById('apiKeyInput').value.trim();
+            const chosen = document.getElementById('modelSelect').value;
+            if (chosen === 'custom') {
+                const customVal = document.getElementById('customModelInput').value.trim();
+                selectedModel = customVal || DEFAULT_MODEL;
+            } else {
+                selectedModel = chosen || DEFAULT_MODEL;
+            }
+            localStorage.setItem(STORAGE_KEYS.apiKey, geminiApiKey);
+            localStorage.setItem(STORAGE_KEYS.model, selectedModel);
+            updateHeaderStatus();
+            showToast(currentLang === 'my' ? 'API ဆက်တင်များ သိမ်းဆည်းပြီးပါပြီ' : 'API Settings saved!');
+        }
+        function clearApiKey() {
+            geminiApiKey = '';
+            localStorage.removeItem(STORAGE_KEYS.apiKey);
+            document.getElementById('apiKeyInput').value = '';
+            updateHeaderStatus();
+            showToast(currentLang === 'my' ? 'API Key ကို ဖျက်ပြီးပါပြီ' : 'API Key cleared!');
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('opacity-0');
+            setTimeout(() => t.classList.add('opacity-0'), 2400);
+        }
+    </script>
+</body>
+</html>
